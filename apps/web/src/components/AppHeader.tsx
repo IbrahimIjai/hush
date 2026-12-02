@@ -1,5 +1,5 @@
 import { useState } from "react"
-import { ArrowUpRight, Menu } from "lucide-react"
+import { Menu } from "lucide-react"
 import { Link, NavLink } from "react-router-dom"
 import { Button } from "@/components/ui/button"
 import {
@@ -11,9 +11,8 @@ import {
 } from "@/components/ui/sheet"
 
 const navigation = [
-  { label: "Trade", to: "/", end: true },
-  { label: "Batches", to: "/batches" },
-  { label: "My orders", to: "/orders" },
+  { label: "Live auction", to: "/", end: true },
+  { label: "Market preview", to: "/preview" },
   { label: "How it works", to: "/how-it-works" },
   { label: "Security", to: "/security" },
 ]
@@ -53,10 +52,6 @@ export function AppHeader() {
       </nav>
 
       <div className="nav-actions">
-        <Button className="connect-button" variant="outline" disabled>
-          Connect wallet
-          <ArrowUpRight aria-hidden="true" />
-        </Button>
         <Sheet open={menuOpen} onOpenChange={setMenuOpen}>
           <SheetTrigger asChild>
             <Button className="mobile-menu" variant="outline" size="icon" aria-label="Open navigation">

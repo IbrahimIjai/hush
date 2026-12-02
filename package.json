@@ -8,14 +8,23 @@
     "packages/*"
   ],
   "scripts": {
+    "wallets": "bun scripts/demo-account.ts",
+    "diana:setup": "forge build --root contracts && bun scripts/setup-live.ts",
     "dev": "bun run --cwd apps/web dev",
     "build": "bun run --cwd apps/web build",
     "test": "forge test --root contracts && bun run --cwd packages/seal test",
     "clean": "bun run scripts/clean.ts",
-    "typecheck": "bun run --cwd apps/web typecheck && bun run --cwd packages/seal typecheck"
+    "typecheck": "tsc --noEmit && bun run --cwd apps/web typecheck && bun run --cwd packages/seal typecheck"
   },
   "devDependencies": {
+    "@hush/seal": "workspace:*",
+    "@qorechain/qoresign": "0.1.0",
+    "viem": "2.58.8",
     "@types/bun": "^1.3.4",
     "typescript": "^5.9.3"
+  },
+  "dependencies": {
+    "@cosmjs/stargate": "^0.39.0",
+    "@qorechain/sdk": "^0.14.0"
   }
 }

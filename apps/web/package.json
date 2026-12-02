@@ -10,6 +10,8 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
+    "viem": "2.58.8",
+    "@qorechain/qoresign": "0.1.0",
     "@fontsource-variable/geist": "^5.3.0",
     "@hush/seal": "workspace:*",
     "@tailwindcss/vite": "^4.3.5",

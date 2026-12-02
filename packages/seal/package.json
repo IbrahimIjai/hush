@@ -4,6 +4,7 @@
   "private": true,
   "type": "module",
   "exports": {
+    "./live": "./src/live.ts",
     ".": {
       "types": "./src/index.ts",
       "import": "./src/index.ts"
@@ -17,6 +18,7 @@
     "typescript": "^5.9.3"
   },
   "dependencies": {
+    "@qorechain/qoresign": "0.1.0",
     "@qorechain/qoreseal": "0.1.0",
     "viem": "^2.58.8"
   }

@@ -1,5 +1,13 @@
 # PrivateBatch: Sealed Frequent Batch Auction Order Book on QoreChain
 
+## Recording release — Hush
+
+Hush targets the Encrypted Apps category on Diana. The implemented release uses bidder-owned envelopes, two deadlines, signed reveals and a uniform-price clearing result in integer demo lots. The contract chooses the lowest revealed limit tick that maximizes crossed volume. Eligible orders receive fills in submission order on each side. Unrevealed orders receive zero. The contract accepts no deposits.
+
+The original proposal below records the longer-term product direction. Operator decryption, an AI price curve, threshold opening and asset transfers are outside the recording release. For current behavior, setup and security assumptions see [the runbook](DEMO.md) and [threat model](THREAT_MODEL.md).
+
+## Original proposal
+
 **Category:** Encrypted Apps (primary) / Post-Quantum dApp (secondary)  
 **Track:** Build Before Q-Day – QoreChain Developer Fest  
 **Network:** qorechain-diana (testnet, EVM chain ID 9800)  

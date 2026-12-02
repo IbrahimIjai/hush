@@ -1,4 +1,4 @@
-import { AlertTriangle, Check, KeyRound, LockKeyhole, ShieldCheck } from "lucide-react"
+import { AlertTriangle, KeyRound, LockKeyhole, ShieldCheck } from "lucide-react"
 import { PageHeader } from "@/components/PageHeader"
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
 import { Badge } from "@/components/ui/badge"
@@ -12,12 +12,12 @@ const protections = [
   },
   {
     title: "Post-quantum key requirement",
-    description: "Settlement requires a registered ML-DSA-87 key with proof of possession.",
+    description: "Each reveal requires a signature from the bidder’s proven ML-DSA-87 key.",
     icon: KeyRound,
   },
   {
-    title: "Committed operator parameters",
-    description: "The operator signs the curve commitment before accepting sealed orders.",
+    title: "Fixed clearing rule",
+    description: "The contract picks the lowest eligible limit tick with maximum crossed volume and records fills in submission order.",
     icon: ShieldCheck,
   },
 ]
@@ -51,7 +51,6 @@ export function SecurityPage() {
               </CardHeader>
               <CardContent>
                 <p>{protection.description}</p>
-                <span className="verified-label"><Check aria-hidden="true" /> Enforced on-chain</span>
               </CardContent>
             </Card>
           )

@@ -2113,3 +2113,11 @@ a {
     gap: 6px;
   }
 }
+.live-layout { display: grid; grid-template-columns: minmax(270px, 0.8fr) minmax(300px, 1.4fr); gap: 1rem; align-items: start; }
+.live-controls, .live-controls label, .live-order { display: grid; gap: .7rem; min-width: 0; overflow-wrap: anywhere; }
+.live-controls label { gap: .3rem; }
+.live-controls small { color: var(--muted-foreground); }
+.live-controls select { background: var(--card); color: var(--foreground); border: 1px solid var(--border); padding: .45rem; border-radius: .4rem; }
+.live-order { border-top: 1px solid var(--border); padding-block: .8rem; }
+.live-actions { display: flex; gap: .5rem; flex-wrap: wrap; }
+@media (max-width: 740px) { .live-layout { grid-template-columns: 1fr; } }

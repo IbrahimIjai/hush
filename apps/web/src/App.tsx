@@ -6,13 +6,15 @@ import { HowItWorksPage } from "@/pages/HowItWorksPage"
 import { MyOrdersPage } from "@/pages/MyOrdersPage"
 import { SecurityPage } from "@/pages/SecurityPage"
 import { TradingPage } from "@/pages/TradingPage"
+import { LiveAuction } from "@/pages/LiveAuction"
 
 export default function App() {
   return (
     <BrowserRouter>
       <Routes>
         <Route element={<AppLayout />}>
-          <Route index element={<TradingPage />} />
+          <Route index element={<LiveAuction />} />
+          <Route path="preview" element={<TradingPage />} />
           <Route path="batches" element={<BatchesPage />} />
           <Route path="batches/:batchId" element={<BatchDetailPage />} />
           <Route path="orders" element={<MyOrdersPage />} />

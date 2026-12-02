@@ -18,7 +18,7 @@ import {
 export const QORECHAIN_CHAIN_ID = "qorechain-diana"
 export const QORECHAIN_TESTNET_REST = "https://api-testnet.qore.host"
 export const CURVE_DOMAIN = keccak256(toBytes("PrivateBatch:curve:v1"))
-export const REVEAL_DOMAIN = keccak256(toBytes("PrivateBatch:reveal:v1"))
+export const REVEAL_DOMAIN = keccak256(toBytes("PrivateBatch:reveal:v2"))
 
 export type OrderSide = "BUY" | "SELL"
 
@@ -57,6 +57,7 @@ export type OrderCommitmentInput = {
 }
 
 export type RevealMessageInput = OrderCommitmentInput & {
+  contract: Address
   chainId: string | bigint
   orderId: string | bigint
 }
@@ -139,7 +140,7 @@ export async function sealOrderForBatch(input: SealOrderInput) {
     purpose: `batch:${batchId}`,
     recipients: input.recipients,
     plaintext,
-    aad: new TextEncoder().encode(input.bidderAddress),
+    aad: new TextEncoder().encode(input.bidderAddress.toLowerCase()),
     mode: input.mode ?? "hybrid",
   })
 
@@ -161,7 +162,7 @@ export function openOrderForBatch(input: OpenOrderInput): SealedOrder {
     purpose: `batch:${batchId}`,
     envelope: envelopeFromText(input.envelopeText),
     keys: input.keys,
-    aad: new TextEncoder().encode(input.bidderAddress),
+    aad: new TextEncoder().encode(input.bidderAddress.toLowerCase()),
   })
   const value: unknown = JSON.parse(new TextDecoder().decode(plaintext))
   if (!isSealedOrder(value)) {
@@ -175,24 +176,18 @@ export function createRevealMessage(input: RevealMessageInput): Hex {
     [
       { type: "bytes32" },
       { type: "uint256" },
-      { type: "uint256" },
-      { type: "uint256" },
-      { type: "uint8" },
+      { type: "address" },
       { type: "uint256" },
       { type: "uint256" },
       { type: "bytes32" },
-      { type: "address" },
     ],
     [
       REVEAL_DOMAIN,
       BigInt(input.chainId),
+      input.contract,
       toPositiveBigInt(input.batchId, "batchId"),
       BigInt(input.orderId),
-      input.side === "BUY" ? 0 : 1,
-      toPositiveBigInt(input.amount, "amount"),
-      BigInt(input.limit),
-      input.salt,
-      input.bidderAddress,
+      createOrderCommitment(input),
     ],
   )
 }
@@ -223,5 +218,6 @@ export {
   envelopeToText,
   generateSealKeys,
   recipientOf,
+  signRecipientCard,
 } from "@qorechain/qoreseal"
 export type { RecipientCard, SealKeyPair, SealMode } from "@qorechain/qoreseal"

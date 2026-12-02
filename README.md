@@ -43,10 +43,12 @@ bun run test       # Run Foundry tests
 bun run clean      # Remove generated frontend and Foundry output
 ```
 
-Operational script placeholders can be run with Bun, for example:
+For the live Diana recording, fund the deployer and follow the [recording runbook](docs/DEMO.md). The live auction opens at the root URL.
 
 ```bash
-bun run scripts/register-key.ts
+bun run wallets
+bun run diana:setup --share
+bun run dev
 ```
 
 The web app uses shadcn/ui primitives in `apps/web/src/components/ui`. Add components from the app directory with:

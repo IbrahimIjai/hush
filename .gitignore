@@ -16,6 +16,7 @@ contracts/broadcast/
 
 # Environment and local configuration
 .env
+.hush-demo/
 .env.*
 !.env.example
 

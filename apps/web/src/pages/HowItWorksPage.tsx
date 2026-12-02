@@ -16,9 +16,9 @@ const steps = [
     number: "02",
     title: "Wait for the batch",
     description:
-      "Orders stay sealed while the batch is open. The operator cannot inspect order details or change the committed clearing parameters.",
+      "Each bidder holds their own decryption key. The contract stops accepting orders when the bidding window closes.",
     icon: Layers3,
-    detail: "The price curve is committed before the reveal phase.",
+    detail: "A separate reveal window gives every bidder time to open an order.",
   },
   {
     number: "03",
@@ -32,7 +32,7 @@ const steps = [
     number: "04",
     title: "Settle at one price",
     description:
-      "The contract calculates a uniform clearing price and executes matched trades atomically, returning unused escrow.",
+      "The contract records a uniform price and the filled quantity of each order in demo lots.",
     icon: Scale,
     detail: "All eligible matched orders use the same clearing price.",
   },

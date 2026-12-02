@@ -1,12 +1,5 @@
-# AI Usage
+# AI usage
 
-## Status
+Codex assisted with the Bun workspace, review of the initial product draft, auction lifecycle, QoreSeal wrapper, testnet setup scripts, browser workflow and recording runbook. The project owner specified the product, chain, track and live demonstration requirement.
 
-Draft placeholder. Record material uses of AI-assisted tooling in this project.
-
-## Suggested disclosure fields
-
-- Tool and model
-- Date and task
-- Files or components affected
-- Human review and verification performed
+Automated checks cover contract phase boundaries, commitment and signature checks with precompile fixtures, partial fills, missed reveals, zero deposits, and local envelope opening. TypeScript checks and the production frontend build run separately. Actual Diana execution is evidenced by successful transaction receipts. Record the deployment hash and completed demo batch in the project submission after the live run.

@@ -1,143 +1,84 @@
+// SPDX-License-Identifier: MIT
 pragma solidity ^0.8.24;
 
 import {Test} from "forge-std/Test.sol";
 import {PrivateBatch} from "../src/PrivateBatch.sol";
-
-contract PqcVerifyMock {
-    function pqcVerify(bytes calldata, bytes calldata, bytes calldata) external pure returns (bool valid) {
-        valid = true;
-    }
-}
-
-contract PqcKeyStatusMock {
-    function pqcKeyStatus(address)
-        external
-        pure
-        returns (bool registered, uint8 algorithmId, bytes memory pubkey, bool possessionProven)
-    {
-        return (true, 1, hex"1234", true);
-    }
-}
+import {IQorePQC} from "../src/IQorePQC.sol";
 
 contract PrivateBatchTest is Test {
-    address internal constant PQC_VERIFY = 0x0000000000000000000000000000000000000a01;
-    address internal constant PQC_KEY_STATUS = 0x0000000000000000000000000000000000000a02;
-
-    PrivateBatch internal privateBatch;
-    address internal operator = address(0xA11CE);
-    address internal buyer = address(0xB0B);
-    address internal seller = address(0x5E11E2);
-    bytes internal pubkey = hex"1234";
-    bytes internal signature = hex"5678";
+    PrivateBatch auction;
+    uint256 id;
+    uint64 close;
+    address buyer = address(11);
+    address seller = address(12);
+    bytes32 salt = bytes32(uint256(42));
 
     function setUp() public {
-        privateBatch = new PrivateBatch();
-        PqcVerifyMock verifyMock = new PqcVerifyMock();
-        PqcKeyStatusMock statusMock = new PqcKeyStatusMock();
-        vm.etch(PQC_VERIFY, address(verifyMock).code);
-        vm.etch(PQC_KEY_STATUS, address(statusMock).code);
+        auction = new PrivateBatch();
+        close = uint64(block.timestamp + 60);
+        id = auction.createBatch(close, close + 60);
     }
 
-    function mockPqc(address account) internal {
-        vm.mockCall(
-            PQC_KEY_STATUS,
-            abi.encodeWithSignature("pqcKeyStatus(address)", account),
-            abi.encode(true, uint8(1), pubkey, true)
-        );
+    function submit(address who, uint8 side, uint128 amount, uint128 limit) internal returns (uint256) {
+        bytes32 hash = keccak256(abi.encode(id, side, uint256(amount), uint256(limit), salt, who));
+        vm.prank(who);
+        return auction.submitOrder(id, bytes("envelope"), hash);
     }
-
-    function mockPqcVerify(bytes memory pubkeyValue, bytes memory signatureValue, bytes memory message) internal {
-        vm.mockCall(
-            PQC_VERIFY,
-            abi.encodeWithSignature("pqcVerify(bytes,bytes,bytes)", pubkeyValue, signatureValue, message),
-            abi.encode(true)
-        );
+    function open(uint256 i, uint8 side, uint128 amount, uint128 limit, bool valid) internal {
+        (address who, bytes32 commitment,,,,,,) = auction.orders(id, i);
+        bytes memory key = new bytes(2592);
+        bytes memory message = abi.encode(auction.REVEAL_DOMAIN(), block.chainid, address(auction), id, i, commitment);
+        bytes memory sig = hex"1234";
+        vm.mockCall(address(0xa02), abi.encodeCall(IQorePQC.pqcKeyStatus, (who)), abi.encode(true, uint8(1), key, true));
+        vm.mockCall(address(0xa01), abi.encodeCall(IQorePQC.pqcVerify, (key, sig, message)), abi.encode(valid));
+        if (!valid) vm.expectRevert("invalid signature");
+        auction.revealOrder(id, i, side, amount, limit, salt, sig);
     }
-
-    function testCreateUnsignedBatch() public {
-        vm.prank(operator);
-        uint256 batchId = privateBatch.createBatch(uint64(block.timestamp + 1 hours), keccak256("curve"));
-
-        (address storedOperator, uint64 deadline, bytes32 commitment,,,,,,) = privateBatch.batches(batchId);
-        assertEq(storedOperator, operator);
-        assertEq(deadline, uint64(block.timestamp + 1 hours));
-        assertEq(commitment, keccak256("curve"));
+    function testClearsOnlyTimelyRevealsWithPartialFillAndLowTickTieBreak() public {
+        submit(buyer, 0, 5, 12);
+        submit(seller, 1, 3, 10);
+        submit(buyer, 0, 4, 8);
+        submit(seller, 1, 9, 1);
+        vm.warp(close);
+        open(0, 0, 5, 12, true);
+        open(1, 1, 3, 10, true);
+        open(2, 0, 4, 8, true);
+        vm.expectRevert("cannot clear");
+        auction.settleBatch(id);
+        vm.warp(close + 60);
+        auction.settleBatch(id);
+        (,,,bool finalised,uint128 price,uint256 volume) = auction.batches(id);
+        assertTrue(finalised);
+        assertEq(price, 10);
+        assertEq(volume, 3);
+        for (uint256 i; i < 4; ++i) {
+            (,,,,,,,uint128 fill) = auction.orders(id, i);
+            assertEq(fill, i < 2 ? 3 : 0);
+        }
+        vm.expectRevert("cannot clear");
+        auction.settleBatch(id);
     }
-
-    function testSignedCurveAllowsOrders() public {
-        mockPqc(operator);
-        vm.prank(operator);
-        uint256 batchId = privateBatch.createBatch(
-            uint64(block.timestamp + 1 hours), keccak256("curve"), keccak256("parameters"), signature
-        );
-
-        vm.warp(block.timestamp + 100);
-        vm.deal(buyer, 10 ether);
-        bytes32 commitment = keccak256("order");
-        vm.prank(buyer);
-        uint256 orderId = privateBatch.submitOrder{value: 1 ether}(batchId, bytes("ciphertext"), commitment);
-        assertEq(orderId, 0);
+    function testDeadlineAndSignatureEnforcement() public {
+        submit(buyer, 0, 2, 12);
+        vm.expectRevert("outside reveal window");
+        auction.revealOrder(id, 0, 0, 2, 12, salt, "");
+        vm.warp(close);
+        vm.expectRevert("bidding closed");
+        auction.submitOrder(id, "env", salt);
+        open(0, 0, 2, 12, false);
+        vm.expectRevert("commitment mismatch");
+        auction.revealOrder(id, 0, 1, 2, 12, salt, "");
+        vm.warp(close + 60);
+        vm.expectRevert("outside reveal window");
+        auction.revealOrder(id, 0, 0, 2, 12, salt, "");
     }
-
-    function testCannotSubmitBeforeCurveCommitment() public {
-        vm.prank(operator);
-        uint256 batchId = privateBatch.createBatch(uint64(block.timestamp + 1 hours), keccak256("curve"));
-
-        vm.deal(buyer, 1 ether);
-        vm.prank(buyer);
-        vm.expectRevert(PrivateBatch.CurveNotCommitted.selector);
-        privateBatch.submitOrder{value: 1 ether}(batchId, bytes("ciphertext"), keccak256("order"));
-    }
-
-    function testRevealAndSettlement() public {
-        mockPqc(operator);
-        vm.prank(operator);
-        uint256 batchId = privateBatch.createBatch(
-            uint64(block.timestamp + 1 hours), keccak256("curve"), keccak256("parameters"), signature
-        );
-
-        bytes32 buySalt = bytes32(uint256(1));
-        bytes32 buyCommitment =
-            keccak256(abi.encode(batchId, uint8(PrivateBatch.Side.BUY), 2 ether, 100, buySalt, buyer));
-        bytes32 sellSalt = bytes32(uint256(2));
-        bytes32 sellCommitment =
-            keccak256(abi.encode(batchId, uint8(PrivateBatch.Side.SELL), 1 ether, 80, sellSalt, seller));
-
-        uint256 buyCommitOrder;
-        uint256 sellCommitOrder;
-        vm.deal(buyer, 10 ether);
-        vm.prank(buyer);
-        buyCommitOrder = privateBatch.submitOrder{value: 10 ether}(batchId, bytes("buyer-ciphertext-2"), buyCommitment);
-        vm.prank(seller);
-        sellCommitOrder = privateBatch.submitOrder(batchId, bytes("seller-ciphertext-2"), sellCommitment);
-
-        vm.warp(block.timestamp + 2 hours);
-        mockPqc(buyer);
-        mockPqc(seller);
-
-        privateBatch.revealOrder(batchId, buyCommitOrder, PrivateBatch.Side.BUY, 2 ether, 100, buySalt, signature);
-        privateBatch.revealOrder(batchId, sellCommitOrder, PrivateBatch.Side.SELL, 1 ether, 80, sellSalt, signature);
-
-        (uint256 clearingPrice, uint256 volume) = privateBatch.calculateClearingPrice(batchId);
-        assertGt(clearingPrice, 0);
-        assertEq(volume, 1 ether);
-
-        privateBatch.settleBatch(batchId);
-        (,,,,,,, uint256 storedClearingPrice,) = privateBatch.batches(batchId);
-        assertEq(storedClearingPrice, clearingPrice);
-    }
-
-    function testCannotRevealBeforeDeadline() public {
-        mockPqc(operator);
-        vm.prank(operator);
-        uint256 batchId = privateBatch.createBatch(
-            uint64(block.timestamp + 1 hours), keccak256("curve"), keccak256("parameters"), signature
-        );
-
-        vm.prank(buyer);
-        uint256 orderId = privateBatch.submitOrder(batchId, bytes("ciphertext"), keccak256("order"));
-
-        vm.expectRevert(PrivateBatch.BatchClosed.selector);
-        privateBatch.revealOrder(batchId, orderId, PrivateBatch.Side.BUY, 1 ether, 100, bytes32(uint256(1)), signature);
+    function testRejectsValueAndClearsEmptyBatch() public {
+        (bool ok,) = address(auction).call{value: 1}(abi.encodeCall(auction.submitOrder, (id, bytes("env"), salt)));
+        assertFalse(ok);
+        vm.warp(close + 60);
+        auction.settleBatch(id);
+        (,,,,uint128 price,uint256 volume) = auction.batches(id);
+        assertEq(price, 0);
+        assertEq(volume, 0);
     }
 }
