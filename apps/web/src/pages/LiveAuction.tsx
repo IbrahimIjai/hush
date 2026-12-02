@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react"
-import { useSearchParams } from "react-router-dom"
+import { Link, useSearchParams } from "react-router-dom"
 import { getAddress, isAddress, type Address, type Hex } from "viem"
 import { batchState, bidder, createBatch, openOwn, orderState, reader, reveal, settle, submit, type Bidder } from "@hush/seal/live"
 import type { OrderSide } from "@hush/seal"
@@ -96,6 +96,7 @@ export function LiveAuction() {
    {state && <><strong>{phase}{deadline ? " · " + (deadline - state.time) + "s remaining" : ""}</strong>
      <span>{state.batch[2].toString()} submitted · {state.rows.filter(r=>r[3]).length} revealed</span>
      {state.batch[3] && <strong>Clearing price {String(state.batch[4])} ticks · {String(state.batch[5])} lots matched</strong>}
+     {state.batch[3] && <Link to="/trades">View recent trades ↗</Link>}
      {state.rows.map((r,i) => <div key={i} className="live-order">
        <strong>Order {i + 1} · {r[3] ? (r[4] === 0 ? "Buy" : "Sell") + " " + r[5] + " @ " + r[6] : "Sealed"}</strong>
        <small title={r[1]}>Commitment {short(r[1])} · {(r[2].length - 2)/2} encrypted bytes</small>

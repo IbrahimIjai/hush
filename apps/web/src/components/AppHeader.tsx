@@ -12,6 +12,7 @@ import {
 
 const navigation = [
   { label: "Live auction", to: "/", end: true },
+  { label: "Recent trades", to: "/trades" },
   { label: "Market preview", to: "/preview" },
   { label: "How it works", to: "/how-it-works" },
   { label: "Security", to: "/security" },

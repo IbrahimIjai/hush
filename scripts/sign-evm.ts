@@ -12,7 +12,7 @@ if (!roles.includes(role as Role)) throw new Error("Unknown role")
 const identity = await account(role as Role)
 const user = bidder(identity.mnemonic)
 const root = ".hush-demo/"
-const gas = action === "deploy" ? 2500000n : 1200000n
+const gas = action === "settle" || action === "create" ? 1200000n : 3000000n
 if (BigInt(gasPrice) * gas > 2n * 10n ** 18n) throw new Error("Gas fee exceeds 2 test QOR")
 let to: Hex | undefined
 let data: Hex

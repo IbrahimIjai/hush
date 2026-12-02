@@ -1,4 +1,5 @@
 import { ArrowDown, ArrowUp } from "lucide-react"
+import { Link } from "react-router-dom"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import {
   Table,
@@ -15,7 +16,7 @@ export function RecentTrades() {
     <Card className="market-panel recent-trades-panel">
       <CardHeader className="market-panel-header">
         <CardTitle>Recent trades</CardTitle>
-        <span className="book-market">Preview</span>
+        <div className="book-market">Preview · <Link to="/trades">View live trades ↗</Link></div>
       </CardHeader>
       <CardContent>
         <Table>

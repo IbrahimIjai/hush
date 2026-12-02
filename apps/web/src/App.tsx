@@ -7,6 +7,7 @@ import { MyOrdersPage } from "@/pages/MyOrdersPage"
 import { SecurityPage } from "@/pages/SecurityPage"
 import { TradingPage } from "@/pages/TradingPage"
 import { LiveAuction } from "@/pages/LiveAuction"
+import { RecentTradesPage } from "@/pages/RecentTradesPage"
 
 export default function App() {
   return (
@@ -14,6 +15,7 @@ export default function App() {
       <Routes>
         <Route element={<AppLayout />}>
           <Route index element={<LiveAuction />} />
+          <Route path="trades" element={<RecentTradesPage />} />
           <Route path="preview" element={<TradingPage />} />
           <Route path="batches" element={<BatchesPage />} />
           <Route path="batches/:batchId" element={<BatchDetailPage />} />
