@@ -98,10 +98,10 @@ contract PrivateBatchTest is Test {
 
         bytes32 buySalt = bytes32(uint256(1));
         bytes32 buyCommitment =
-            keccak256(abi.encode(batchId, uint256(0), uint8(PrivateBatch.Side.BUY), 2 ether, 100, buySalt, buyer));
+            keccak256(abi.encode(batchId, uint8(PrivateBatch.Side.BUY), 2 ether, 100, buySalt, buyer));
         bytes32 sellSalt = bytes32(uint256(2));
         bytes32 sellCommitment =
-            keccak256(abi.encode(batchId, uint256(1), uint8(PrivateBatch.Side.SELL), 1 ether, 80, sellSalt, seller));
+            keccak256(abi.encode(batchId, uint8(PrivateBatch.Side.SELL), 1 ether, 80, sellSalt, seller));
 
         uint256 buyCommitOrder;
         uint256 sellCommitOrder;

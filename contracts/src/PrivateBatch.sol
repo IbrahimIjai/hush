@@ -212,7 +212,7 @@ contract PrivateBatch {
         if (order.bidder == address(0)) revert InvalidReveal();
         if (order.revealed) revert AlreadyRevealed();
 
-        bytes32 expected = keccak256(abi.encode(batchId, orderId, uint8(side), amount, limit, salt, order.bidder));
+        bytes32 expected = keccak256(abi.encode(batchId, uint8(side), amount, limit, salt, order.bidder));
         if (expected != order.commitment) revert InvalidCommitment();
 
         bytes memory pubkey = _provenPqcPublicKey(order.bidder);

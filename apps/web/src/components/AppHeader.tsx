@@ -1,5 +1,5 @@
 import { useState } from "react"
-import { ArrowUpRight, Menu, ShieldCheck } from "lucide-react"
+import { ArrowUpRight, Menu } from "lucide-react"
 import { Link, NavLink } from "react-router-dom"
 import { Button } from "@/components/ui/button"
 import {
@@ -11,6 +11,7 @@ import {
 } from "@/components/ui/sheet"
 
 const navigation = [
+  { label: "Trade", to: "/", end: true },
   { label: "Batches", to: "/batches" },
   { label: "My orders", to: "/orders" },
   { label: "How it works", to: "/how-it-works" },
@@ -24,6 +25,7 @@ function NavigationLinks({ onNavigate }: { onNavigate?: () => void }) {
         <NavLink
           key={item.to}
           to={item.to}
+          end={item.end}
           onClick={onNavigate}
           className={({ isActive }) => (isActive ? "active" : undefined)}
         >
@@ -39,11 +41,11 @@ export function AppHeader() {
 
   return (
     <header className="nav">
-      <Link className="brand" to="/" aria-label="Private Batch home">
+      <Link className="brand" to="/" aria-label="Hush home">
         <span className="brand-mark" aria-hidden="true">
-          <ShieldCheck />
+          <img src="/hush-logo.svg" alt="" />
         </span>
-        <span>Private Batch</span>
+        <span>Hush</span>
       </Link>
 
       <nav className="nav-links" aria-label="Primary navigation">
@@ -63,7 +65,7 @@ export function AppHeader() {
           </SheetTrigger>
           <SheetContent>
             <SheetHeader>
-              <SheetTitle>Private Batch</SheetTitle>
+              <SheetTitle>Hush</SheetTitle>
             </SheetHeader>
             <nav className="mobile-nav-links" aria-label="Mobile navigation">
               <NavigationLinks onNavigate={() => setMenuOpen(false)} />

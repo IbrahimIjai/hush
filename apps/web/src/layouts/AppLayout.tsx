@@ -9,8 +9,8 @@ export function AppLayout() {
         <Outlet />
       </main>
       <footer className="app-footer">
-        <span>Private Batch</span>
-        <span>Sealed on QoreChain Diana</span>
+        <span>Hush</span>
+        <span>Private batch auctions on QoreChain Diana</span>
       </footer>
     </div>
   )

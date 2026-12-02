@@ -1,5 +1,5 @@
 {
-  "name": "@private-batch/seal",
+  "name": "@hush/seal",
   "version": "0.1.0",
   "private": true,
   "type": "module",
@@ -10,9 +10,14 @@
     }
   },
   "scripts": {
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "test": "bun test"
   },
   "devDependencies": {
     "typescript": "^5.9.3"
+  },
+  "dependencies": {
+    "@qorechain/qoreseal": "0.1.0",
+    "viem": "^2.58.8"
   }
 }

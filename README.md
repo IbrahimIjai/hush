@@ -1,6 +1,6 @@
-# Private Batch
+# Hush
 
-A Bun monorepo for the Private Batch contracts, frontend, shared QoreSeal utilities, and operational scripts.
+A Bun monorepo for Hush private batch trading: contracts, frontend, shared QoreSeal utilities, and operational scripts.
 
 ## Structure
 

@@ -1,85 +1,36 @@
-## PrivateBatch Contracts
+# Hush Contracts
 
-The Foundry project implements the on-chain settlement contract for sealed frequent-batch auctions.
+The Foundry project contains the PrivateBatch auction contract and its QoreChain PQC precompile integration.
 
-## Contracts
-
-- `src/PrivateBatch.sol` - batch lifecycle, sealed order submission, PQC reveal verification, clearing, and settlement.
-- `src/IQorePQC.sol` - official PQC precompile interface.
-
-`PrivateBatch` calls `pqcKeyStatus` at `0x0000000000000000000000000000000000000a02` and `pqcVerify` at `0x0000000000000000000000000000000000000a01`. Both calls require the QoreChain Diana testnet precompile activation.
-
-## Usage
+## Setup
 
 ```shell
 forge build
 forge test
-forge script script/PrivateBatch.s.sol:PrivateBatchScript --rpc-url <diana_rpc_url> --private-key <private_key>
 ```
 
-## Foundry
+## Deploy locally
 
-**Foundry is a blazing fast, portable and modular toolkit for Ethereum application development written in Rust.**
-
-Foundry consists of:
-
-- **Forge**: Ethereum testing framework (like Truffle, Hardhat and DappTools).
-- **Cast**: Swiss army knife for interacting with EVM smart contracts, sending transactions and getting chain data.
-- **Anvil**: Local Ethereum node, akin to Ganache, Hardhat Network.
-- **Chisel**: Fast, utilitarian, and verbose solidity REPL.
-
-## Documentation
-
-https://book.getfoundry.sh/
-
-## Usage
-
-### Build
+Start Anvil in one terminal:
 
 ```shell
-$ forge build
+anvil
 ```
 
-### Test
+Deploy from another terminal:
 
 ```shell
-$ forge test
+forge script script/PrivateBatch.s.sol:PrivateBatchScript --rpc-url http://127.0.0.1:8545 --broadcast --private-key <anvil_private_key>
 ```
 
-### Format
+## Deploy to Diana
+
+Provide a funded QoreChain Diana EVM account through Foundry's account configuration, then run:
 
 ```shell
-$ forge fmt
+forge script script/PrivateBatch.s.sol:PrivateBatchScript --rpc-url diana --broadcast --account <account_name>
 ```
 
-### Gas Snapshots
+The deployment script accepts chain ID 9800 for Diana and 31337 for local Anvil. The contract's PQC checks require the QoreChain Diana precompiles at `0x0000000000000000000000000000000000000a01` and `0x0000000000000000000000000000000000000a02`.
 
-```shell
-$ forge snapshot
-```
-
-### Anvil
-
-```shell
-$ anvil
-```
-
-### Deploy
-
-```shell
-$ forge script script/Counter.s.sol:CounterScript --rpc-url <your_rpc_url> --private-key <your_private_key>
-```
-
-### Cast
-
-```shell
-$ cast <subcommand>
-```
-
-### Help
-
-```shell
-$ forge --help
-$ anvil --help
-$ cast --help
-```
+The current contract is a testnet prototype. Confirm the trade asset and settlement model before using it with real funds.
