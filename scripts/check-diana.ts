@@ -12,7 +12,8 @@ const args = [toHex(pq.publicKey), sig, message] as const
 const verifier = "0x0000000000000000000000000000000000000a01"
 if (process.argv.includes("--public-call")) {
  // Emits only the public eth_call payload, for use with another HTTP client.
- console.log(JSON.stringify({ jsonrpc:"2.0",id:1,method:"eth_call",params:[{to:verifier,data: encodeFunctionData({abi:verify,functionName:"pqcVerify",args})},"latest"] }))
+ const probe = process.argv.includes("--changed") ? toHex("Changed readiness probe") : message
+ console.log(JSON.stringify({ jsonrpc:"2.0",id:1,method:"eth_call",params:[{to:verifier,data: encodeFunctionData({abi:verify,functionName:"pqcVerify",args:[args[0],sig,probe]})},"latest"] }))
 } else {
  if (await rpc.getChainId() !== 9800) throw new Error("Expected Diana chain ID 9800")
  for (const role of roles) {

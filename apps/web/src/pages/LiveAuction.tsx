@@ -110,7 +110,7 @@ export function LiveAuction() {
    {!id && <p>Create a batch or enter an existing ID to see its orders and deadlines.</p>}
   </CardContent></Card>
   {receipts.length > 0 && <Card><CardHeader><CardTitle>Confirmed transactions</CardTitle></CardHeader><CardContent className="live-controls">
-  {receipts.map(r=><a key={r.hash} href={"https://dashboard.qorechain.io/explorer/tx/" + r.hash} target="_blank" rel="noreferrer">{r.label} · {short(r.hash)} ↗</a>)}
+  {receipts.map(r=><a key={r.hash} href={"https://explore.qore.network/tx/" + r.hash} target="_blank" rel="noreferrer">{r.label} · {short(r.hash)} ↗</a>)}
   </CardContent></Card>}</div></div>
  </div>
 }
