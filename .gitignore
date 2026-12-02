@@ -1,0 +1,29 @@
+# Bun / JavaScript
+node_modules/
+bun-error.log
+*.tsbuildinfo
+
+# Builds and test output
+dist/
+build/
+coverage/
+.vite/
+
+# Foundry
+contracts/cache/
+contracts/out/
+contracts/broadcast/
+
+# Environment and local configuration
+.env
+.env.*
+!.env.example
+
+# Editors and operating systems
+.DS_Store
+.idea/
+.vscode/
+*.swp
+
+# Logs
+*.log

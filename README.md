@@ -1,0 +1,45 @@
+# Private Batch
+
+A Bun monorepo for the Private Batch contracts, frontend, shared QoreSeal utilities, and operational scripts.
+
+## Structure
+
+```text
+.
+├── contracts/        # Foundry project
+├── apps/web/         # React + TypeScript + Vite
+├── packages/seal/    # Shared QoreSeal wrappers and utilities
+├── scripts/          # Operational scripts
+└── docs/             # Project documentation
+```
+
+## Requirements
+
+- [Bun](https://bun.sh/)
+- [Foundry](https://book.getfoundry.sh/getting-started/installation)
+
+## Product specification
+
+See [`docs/PRODUCT.md`](docs/PRODUCT.md) for the product motivation, architecture, cryptographic flow, judging alignment, risks, and submission checklist.
+
+## Setup
+
+```bash
+bun install
+```
+
+## Commands
+
+```bash
+bun run dev        # Start the Vite development server
+bun run build      # Type-check and build the web app
+bun run typecheck  # Type-check all TypeScript workspaces
+bun run test       # Run Foundry tests
+bun run clean      # Remove generated frontend and Foundry output
+```
+
+Operational script placeholders can be run with Bun, for example:
+
+```bash
+bun run scripts/register-key.ts
+```
