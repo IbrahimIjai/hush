@@ -7,7 +7,12 @@ A Bun monorepo for the Private Batch contracts, frontend, shared QoreSeal utilit
 ```text
 .
 ├── contracts/        # Foundry project
-├── apps/web/         # React + TypeScript + Vite
+├── apps/web/         # React + TypeScript + Vite application
+│   └── src/
+│       ├── components/ui/ # shadcn/ui primitives
+│       ├── features/      # Domain types and data
+│       ├── layouts/       # Shared application layout
+│       └── pages/         # Route-level screens
 ├── packages/seal/    # Shared QoreSeal wrappers and utilities
 ├── scripts/          # Operational scripts
 └── docs/             # Project documentation
@@ -42,4 +47,10 @@ Operational script placeholders can be run with Bun, for example:
 
 ```bash
 bun run scripts/register-key.ts
+```
+
+The web app uses shadcn/ui primitives in `apps/web/src/components/ui`. Add components from the app directory with:
+
+```bash
+bunx shadcn@latest add <component> --cwd apps/web
 ```
