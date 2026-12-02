@@ -44,11 +44,17 @@ bun run typecheck  # Type-check all TypeScript workspaces
 bun run test       # Run Foundry tests
 bun run clean      # Remove generated frontend and Foundry output
 bun run qorescan:scan # Scan Diana network, EVM TLS, and contract sources; write a CBOM
+bun run diana:check-invalid-reveal # Check invalid PQC reveal rejection on the existing Diana deployment
 ```
 
 The QoreScan CLI is read-only. Its scan output is a cryptographic inventory, not
 a contract audit or certification. The generated CycloneDX CBOM is saved to
 `docs/receipts/hush-diana.cbom.json`.
+
+The invalid-reveal check creates a short-lived batch and one test order on the
+existing Diana contract, then simulates a corrupted signature without
+broadcasting the reveal. It requires active EVM authorization windows and does
+not deploy a contract or renew wallet windows.
 
 For the live Diana recording, fund the deployer and follow the [recording runbook](docs/DEMO.md). The live auction opens at the root URL.
 
