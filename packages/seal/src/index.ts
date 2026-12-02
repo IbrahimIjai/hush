@@ -30,6 +30,7 @@ export type SealedOrder = {
 }
 
 export type SealOrderInput = {
+  fetch?: Parameters<typeof sealToAddresses>[0]["fetch"]
   rest?: string
   chainId?: string
   batchId: string | bigint
@@ -135,6 +136,7 @@ export async function sealOrderForBatch(input: SealOrderInput) {
   const batchId = toPositiveBigInt(input.batchId, "batchId")
   const plaintext = new TextEncoder().encode(JSON.stringify(input.order))
   const envelope = await sealToAddresses({
+    fetch: input.fetch,
     rest: input.rest ?? QORECHAIN_TESTNET_REST,
     chainId,
     purpose: `batch:${batchId}`,
