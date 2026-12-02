@@ -161,6 +161,111 @@ a {
   color: #79cba5;
 }
 
+.wallet-dialog-backdrop {
+  position: fixed;
+  z-index: 100;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background: rgb(2 8 6 / 72%);
+  backdrop-filter: blur(8px);
+}
+
+.wallet-dialog {
+  width: min(420px, 100%);
+  border: 1px solid rgb(159 222 196 / 18%);
+  border-radius: 14px;
+  padding: 18px;
+  background: #0d1a15;
+  box-shadow: 0 24px 80px rgb(0 0 0 / 45%);
+}
+
+.wallet-dialog-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.wallet-dialog-header small {
+  color: #79b69d;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+
+.wallet-dialog-header h2 {
+  margin: 4px 0 0;
+  font-size: 20px;
+}
+
+.wallet-dialog-close {
+  width: 32px;
+  height: 32px;
+  border: 1px solid rgb(159 222 196 / 14%);
+  border-radius: 8px;
+  color: #dceee7;
+  background: rgb(19 39 32 / 72%);
+  cursor: pointer;
+  font-size: 22px;
+  line-height: 1;
+}
+
+.wallet-options {
+  display: grid;
+  gap: 8px;
+}
+
+.wallet-option {
+  width: 100%;
+  min-height: 68px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border: 1px solid rgb(159 222 196 / 12%);
+  border-radius: 10px;
+  padding: 10px;
+  color: #dceee7;
+  background: rgb(19 39 32 / 68%);
+  text-align: left;
+  cursor: pointer;
+}
+
+.wallet-option:hover {
+  border-color: rgb(159 222 196 / 32%);
+  background: rgb(25 48 39 / 88%);
+}
+
+.wallet-option-icon {
+  width: 44px;
+  height: 44px;
+  flex: 0 0 44px;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  object-fit: contain;
+  background: rgb(129 216 165 / 10%);
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.wallet-option span:last-child {
+  display: grid;
+  gap: 3px;
+}
+
+.wallet-option small,
+.wallet-empty,
+.wallet-error {
+  color: #91a79e;
+}
+
+.wallet-empty,
+.wallet-error {
+  margin: 10px 2px 0;
+  font-size: 13px;
+}
+
 .hero {
   width: min(1180px, calc(100% - 48px));
   min-height: 100vh;
@@ -1211,10 +1316,6 @@ a {
 
   .nav {
     height: 76px;
-  }
-
-  .connect-button {
-    display: none;
   }
 
   .nav-actions {

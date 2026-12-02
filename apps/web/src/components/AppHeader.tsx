@@ -9,6 +9,7 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet"
+import { QoreWalletButton } from "@/components/QoreWalletButton"
 
 const navigation = [
   { label: "Live auction", to: "/", end: true },
@@ -53,6 +54,7 @@ export function AppHeader() {
       </nav>
 
       <div className="nav-actions">
+        <QoreWalletButton />
         <Sheet open={menuOpen} onOpenChange={setMenuOpen}>
           <SheetTrigger asChild>
             <Button className="mobile-menu" variant="outline" size="icon" aria-label="Open navigation">

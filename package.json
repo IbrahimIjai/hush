@@ -10,6 +10,7 @@
   "scripts": {
     "wallets": "bun scripts/demo-account.ts",
     "diana:setup": "forge build --root contracts && bun scripts/setup-live.ts",
+    "qorescan:scan": "qorescan scan --network testnet --tls evm-testnet.qore.host:443 --solidity contracts/src --name Hush-Diana --out docs/receipts/hush-diana.cbom.json",
     "dev": "bun run --cwd apps/web dev",
     "build": "bun run --cwd apps/web build",
     "test": "forge test --root contracts && bun run --cwd packages/seal test",
@@ -18,10 +19,11 @@
   },
   "devDependencies": {
     "@hush/seal": "workspace:*",
+    "@qorechain/qorescan": "^0.1.0",
     "@qorechain/qoresign": "0.1.0",
-    "viem": "2.58.8",
     "@types/bun": "^1.3.4",
-    "typescript": "^5.9.3"
+    "typescript": "^5.9.3",
+    "viem": "2.58.8"
   },
   "dependencies": {
     "@cosmjs/stargate": "^0.39.0",
