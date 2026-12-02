@@ -11,6 +11,7 @@
     "wallets": "bun scripts/demo-account.ts",
     "diana:setup": "forge build --root contracts && bun scripts/setup-live.ts",
     "qorescan:scan": "qorescan scan --network testnet --tls evm-testnet.qore.host:443 --solidity contracts/src --name Hush-Diana --out docs/receipts/hush-diana.cbom.json",
+    "diana:check-invalid-reveal": "bun scripts/check-diana-invalid-reveal.ts",
     "dev": "bun run --cwd apps/web dev",
     "build": "bun run --cwd apps/web build",
     "test": "forge test --root contracts && bun run --cwd packages/seal test",
