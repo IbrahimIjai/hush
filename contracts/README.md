@@ -1,3 +1,22 @@
+## PrivateBatch Contracts
+
+The Foundry project implements the on-chain settlement contract for sealed frequent-batch auctions.
+
+## Contracts
+
+- `src/PrivateBatch.sol` - batch lifecycle, sealed order submission, PQC reveal verification, clearing, and settlement.
+- `src/IQorePQC.sol` - official PQC precompile interface.
+
+`PrivateBatch` calls `pqcKeyStatus` at `0x0000000000000000000000000000000000000a02` and `pqcVerify` at `0x0000000000000000000000000000000000000a01`. Both calls require the QoreChain Diana testnet precompile activation.
+
+## Usage
+
+```shell
+forge build
+forge test
+forge script script/PrivateBatch.s.sol:PrivateBatchScript --rpc-url <diana_rpc_url> --private-key <private_key>
+```
+
 ## Foundry
 
 **Foundry is a blazing fast, portable and modular toolkit for Ethereum application development written in Rust.**
