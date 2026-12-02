@@ -1,5 +1,7 @@
 # Hush
 
+[![Built on QoreChain](https://build.qorechain.io/badge/hush.svg)](https://build.qorechain.io/p/hush)
+
 A Bun monorepo for Hush private batch trading: contracts, frontend, shared QoreSeal utilities, and operational scripts.
 
 ## Structure

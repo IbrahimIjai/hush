@@ -1,0 +1,26 @@
+{
+  "chainId": 9800,
+  "contract": "0x5a5bfe6f6f003f8988808dc56b99ba7ab8a210b8",
+  "batchId": 1,
+  "close": 1796244496,
+  "end": 1796244676,
+  "create": "0xd247e47c5ba22f337508038f94894f74701604e442acd3f3e342995f21e990d4",
+  "orders": [
+    "0x9da5d73f183d14a5035d2ecc6f7b4b23c1b452cb336e7453defca600270df00a",
+    "0x1083852bf311cde9fa82d062138f23576946ff57cf9f5747f7736f0d159e49c5",
+    "0xf55b1254e008c77330b06ab5280eb38328fd93c82c251c4a34d57c522f6f43cc"
+  ],
+  "reveals": [
+    "0xdee016fc930ded23768153f858850cefc55824de9234c8164783b68b97256968",
+    "0xaf2585b9fa5cc9acfa91bcd1e3e238e618a4dc1d1063987afa542def51a2e319",
+    "0xad580e3e9ee254dab9218616c942ad727f72d3631fe3b0e7c32896d08197af78"
+  ],
+  "clear": "0x49b20ca27e8f39c2b3736fa49bc2656e54f08357a210dc5c414902c0d038e2e2",
+  "price": "10",
+  "volume": "3",
+  "fills": [
+    "3",
+    "3",
+    "0"
+  ]
+}
